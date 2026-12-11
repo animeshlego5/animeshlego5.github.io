@@ -28,7 +28,7 @@ export function TeckStack() {
         <TooltipProvider>
           <ul className="flex flex-wrap gap-4 select-none">
             {TECH_STACK.map((tech) => {
-              const iconUrl = tech.icon || `https://assets.chanhdai.com/images/tech-stack-icons/${tech.key}.svg`;
+              const iconUrl = tech.icon || `/tech-stack-icons/${tech.key}.svg`;
 
               return (
                 <li key={tech.key} className="flex">
@@ -43,13 +43,34 @@ export function TeckStack() {
                         />
                       }
                     >
-                      <Image
-                        src={iconUrl}
-                        alt={`${tech.title} icon`}
-                        width={32}
-                        height={32}
-                        unoptimized
-                      />
+                      {tech.theme ? (
+                        <>
+                          <Image
+                            src={`/tech-stack-icons/${tech.key}-light.svg`}
+                            alt={`${tech.title} icon`}
+                            width={32}
+                            height={32}
+                            className="dark:hidden"
+                            unoptimized
+                          />
+                          <Image
+                            src={`/tech-stack-icons/${tech.key}-dark.svg`}
+                            alt={`${tech.title} icon`}
+                            width={32}
+                            height={32}
+                            className="hidden dark:block"
+                            unoptimized
+                          />
+                        </>
+                      ) : (
+                        <Image
+                          src={iconUrl}
+                          alt={`${tech.title} icon`}
+                          width={32}
+                          height={32}
+                          unoptimized
+                        />
+                      )}
                     </TooltipTrigger>
 
                     <TooltipContent>

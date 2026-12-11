@@ -1,5 +1,14 @@
+import { LinkIcon } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { UTM_PARAMS } from "@/config/site";
+import { addQueryParams } from "@/utils/url";
 
 import type { Experience } from "../../types/experiences";
 import { ExperiencePositionItem } from "./experience-position-item";
@@ -28,6 +37,28 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         <h3 className="text-lg leading-snug font-medium">
           {experience.companyName}
         </h3>
+
+        {experience.companyWebsite && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
+                href={addQueryParams(experience.companyWebsite, UTM_PARAMS)}
+                target="_blank"
+                rel="noopener"
+              >
+                <LinkIcon className="pointer-events-none size-4" />
+                <span className="sr-only">
+                  Open {experience.companyName} website
+                </span>
+              </a>
+            </TooltipTrigger>
+
+            <TooltipContent>
+              <p>Open Company Website</p>
+            </TooltipContent>
+          </Tooltip>
+        )}
       </div>
 
       <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">

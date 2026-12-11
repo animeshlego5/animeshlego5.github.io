@@ -5,6 +5,7 @@ export const EXPERIENCES: Experience[] = [
     id: "braind-ai",
     companyName: "Braind AI",
     companyLogo: "/braind-logo.svg",
+    companyWebsite: "https://www.braind.io",
     positions: [
       {
         id: "braind-ai-engineer",
@@ -49,6 +50,7 @@ export const EXPERIENCES: Experience[] = [
     id: "cashkaro",
     companyName: "CashKaro",
     companyLogo: "/cashkaro-logo.png",
+    companyWebsite: "https://cashkaro.com",
     positions: [
       {
         id: "cashkaro-ai-product-engineer-intern",
@@ -82,6 +84,7 @@ export const EXPERIENCES: Experience[] = [
     id: "collinear-ai",
     companyName: "Collinear AI (Freelance)",
     companyLogo: "/collinear-logo.jpg",
+    companyWebsite: "https://collinear.ai",
     positions: [
       {
         id: "collinear-ai-engineer",
@@ -115,6 +118,7 @@ export const EXPERIENCES: Experience[] = [
     id: "iabhai-enterprises",
     companyName: "I.A.BHAI Enterprises Pvt. Ltd.",
     companyLogo: "/iabhai-logo.jpeg",
+    companyWebsite: "https://www.iabhai.com",
     positions: [
       {
         id: "iabhai-ai-engineer-intern",
@@ -149,6 +153,7 @@ export const EXPERIENCES: Experience[] = [
     id: "voideditor",
     companyName: "VoidEditor (YCombinator)",
     companyLogo: "/cube.png",
+    companyWebsite: "https://voideditor.com",
     positions: [
       {
         id: "void-contributor",
