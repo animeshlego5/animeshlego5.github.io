@@ -64,9 +64,29 @@ export function ProjectItem({
           <div className="flex-1 border-l border-dashed border-edge">
             <CollapsibleTrigger className="flex w-full items-center gap-2 p-4 pr-2 text-left transition-transform active:scale-[0.995]">
               <div className="flex-1">
-                <h3 className="mb-1 leading-snug font-medium text-balance">
-                  {project.title}
-                </h3>
+                <div className="mb-1 flex items-center gap-2">
+                  <h3 className="leading-snug font-medium text-balance">
+                    {project.title}
+                  </h3>
+
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <a
+                        className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
+                        href={addQueryParams(project.link, UTM_PARAMS)}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <LinkIcon className="pointer-events-none size-4" />
+                        <span className="sr-only">Open Project Link</span>
+                      </a>
+                    </TooltipTrigger>
+
+                    <TooltipContent>
+                      <p>Open Project Link</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
 
                 <dl className="text-sm text-muted-foreground">
                   <dt className="sr-only">Period</dt>
@@ -81,24 +101,6 @@ export function ProjectItem({
                   </dd>
                 </dl>
               </div>
-
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
-                    href={addQueryParams(project.link, UTM_PARAMS)}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    <LinkIcon className="pointer-events-none size-4" />
-                    <span className="sr-only">Open Project Link</span>
-                  </a>
-                </TooltipTrigger>
-
-                <TooltipContent>
-                  <p>Open Project Link</p>
-                </TooltipContent>
-              </Tooltip>
 
               <div
                 className="flex shrink-0 items-center gap-1 text-xs text-foreground"
